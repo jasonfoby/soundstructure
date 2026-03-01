@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelPulse | 가장 빠른 게임 뉴스</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            900: '#09090b', /* 더 깊은 검은색 */
+                            800: '#18181b',
+                            700: '#27272a',
+                        },
+                        accent: {
+                            DEFAULT: '#8b5cf6', /* 바이올렛 포인트 */
+                            hover: '#7c3aed',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        
+        body {
+            font-family: 'Pretendard', sans-serif;
+        }
+        
+        .news-card {
+            transition: all 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .news-card:hover .news-image {
+            transform: scale(1.05);
+        }
+        
+        .neon-border {
+            position: relative;
+        }
+        
+        .neon-border::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: #8b5cf6;
+            transition: width 0.3s ease;
+        }
+        
+        .neon-border:hover::after, .neon-border.active::after {
+            width: 100%;
+        }
+
+        /* 텍스트 줄임 (말줄임표) */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+        }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-300 antialiased min-h-screen flex flex-col">
+
+    <!-- 네비게이션 헤더 -->
+    <header class="bg-dark-900/90 backdrop-blur-md border-b border-dark-700 sticky top-0 z-50">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <!-- 로고 -->
+            <div class="flex items-center gap-2 cursor-pointer group">
+                <i class="fa-solid fa-gamepad text-accent text-2xl group-hover:rotate-12 transition-transform"></i>
+                <span class="text-2xl font-black tracking-tighter text-white">Pixel<span class="text-accent">Pulse</span></span>
+            </div>
+
+            <!-- 메인 메뉴 -->
+            <nav class="hidden md:flex space-x-8 text-sm font-bold text-gray-400">
+                <a href="#" class="text-white neon-border active pb-1">홈</a>
+                <a href="#" class="hover:text-white neon-border pb-1">PC / 콘솔</a>
+                <a href="#" class="hover:text-white neon-border pb-1">모바일</a>
+                <a href="#" class="hover:text-white neon-border pb-1">e스포츠</a>
+                <a href="#" class="hover:text-white neon-border pb-1">리뷰 / 칼럼</a>
+            </nav>
+
+            <!-- 검색 및 아이콘 -->
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center bg-dark-800 rounded-lg px-3 py-1.5 border border-dark-700 focus-within:border-accent transition-colors">
+                    <input type="text" placeholder="기사 검색..." class="bg-transparent border-none outline-none text-sm text-white placeholder-gray-500 w-32 focus:w-48 transition-all">
+                    <i class="fa-solid fa-search text-gray-500 text-sm cursor-pointer hover:text-white"></i>
+                </div>
+                <button class="md:hidden text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        
+        <!-- 주요 기사 (Hero Section) -->
+        <section class="mb-12">
+            <div class="relative rounded-2xl overflow-hidden cursor-pointer group shadow-2xl shadow-accent/10">
+                <div class="aspect-[21/9] md:aspect-[21/8] bg-dark-800 relative overflow-hidden">
+                    <!-- 대표 이미지 (Unsplash 게임 관련 이미지) -->
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="주요 기사 이미지" class="w-full h-full object-cover news-image opacity-80 group-hover:opacity-100 transition-duration-500">
+                    
+                    <!-- 그라데이션 오버레이 -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/60 to-transparent"></div>
+                </div>
+                
+                <!-- 텍스트 정보 -->
+                <div class="absolute bottom-0 left-0 w-full p-6 md:p-10">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="bg-accent text-white text-xs font-bold px-3 py-1 rounded-full">단독 기획</span>
+                        <span class="text-gray-300 text-sm flex items-center gap-1"><i class="fa-regular fa-clock"></i> 2시간 전</span>
+                    </div>
+                    <h1 class="text-2xl md:text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight group-hover:text-accent transition-colors">
+                        "차세대 오픈월드의 새로운 기준"<br>GTA 6, 출시 전 우리가 알아야 할 모든 것
+                    </h1>
+                    <p class="hidden md:block text-gray-300 text-lg max-w-3xl line-clamp-2">
+                        락스타 게임즈가 공개한 트레일러와 각종 유출 정보를 종합하여, 바이스 시티를 배경으로 펼쳐질 새로운 시스템과 혁신적인 AI NPC 기술에 대해 심층 분석합니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 최신 기사 및 사이드바 레이아웃 -->
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <!-- 왼쪽: 기사 리스트 (70%) -->
+            <div class="w-full lg:w-[70%]">
+                <div class="flex justify-between items-end mb-6 border-b border-dark-700 pb-3">
+                    <h2 class="text-2xl font-bold text-white border-l-4 border-accent pl-3">최신 뉴스</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- 일반 기사 카드 1 -->
+                    <article class="news-card bg-dark-800 rounded-xl overflow-hidden border border-dark-700 flex flex-col h-full cursor-pointer">
+                        <div class="aspect-video relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="기사 이미지" class="w-full h-full object-cover news-image">
+                            <div class="absolute top-3 left-3">
+                                <span class="bg-blue-600/90 backdrop-blur text-white text-[10px] font-bold px-2 py-1 rounded">PC / 콘솔</span>
+                            </div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-white mb-2 leading-snug line-clamp-2 hover:text-accent transition-colors">몬스터 헌터 와일즈, 새로운 무기 모션과 생태계 시스템 전격 공개</h3>
+                            <p class="text-sm text-gray-400 mb-4 line-clamp-3 flex-grow">캡콤이 차기작 몬스터 헌터 와일즈의 실기 플레이 영상을 최초 공개했습니다. 날씨 변화에 따른 몬스터의 행동 변화와 새롭게 추가된 탑승물 액션이 주목받고 있습니다.</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500 mt-auto pt-4 border-t border-dark-700">
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-pen-nib"></i> AI Desk 기자</span>
+                                <span class="flex items-center gap-1"><i class="fa-regular fa-clock"></i> 4시간 전</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 일반 기사 카드 2 -->
+                    <article class="news-card bg-dark-800 rounded-xl overflow-hidden border border-dark-700 flex flex-col h-full cursor-pointer">
+                        <div class="aspect-video relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="기사 이미지" class="w-full h-full object-cover news-image">
+                            <div class="absolute top-3 left-3">
+                                <span class="bg-yellow-600/90 backdrop-blur text-white text-[10px] font-bold px-2 py-1 rounded">e스포츠</span>
+                            </div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-white mb-2 leading-snug line-clamp-2 hover:text-accent transition-colors">2026 LCK 스프링 결승전, T1과 젠지의 숙명의 맞대결 성사</h3>
+                            <p class="text-sm text-gray-400 mb-4 line-clamp-3 flex-grow">플레이오프를 뚫고 올라온 두 명문 구단이 또 다시 결승 무대에서 만납니다. 전문가들은 이번 패치의 수혜를 입은 챔피언 티어 정리가 승패를 가를 것으로 예측하고 있습니다.</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500 mt-auto pt-4 border-t border-dark-700">
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-pen-nib"></i> AI Desk 기자</span>
+                                <span class="flex items-center gap-1"><i class="fa-regular fa-clock"></i> 5시간 전</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 일반 기사 카드 3 -->
+                    <article class="news-card bg-dark-800 rounded-xl overflow-hidden border border-dark-700 flex flex-col h-full cursor-pointer">
+                        <div class="aspect-video relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="기사 이미지" class="w-full h-full object-cover news-image">
+                            <div class="absolute top-3 left-3">
+                                <span class="bg-green-600/90 backdrop-blur text-white text-[10px] font-bold px-2 py-1 rounded">스팀 뉴스</span>
+                            </div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-white mb-2 leading-snug line-clamp-2 hover:text-accent transition-colors">스팀 여름 할인 일정 유출, '역대급 할인율' 예고</h3>
+                            <p class="text-sm text-gray-400 mb-4 line-clamp-3 flex-grow">밸브의 대규모 할인 행사 일정이 해외 커뮤니티를 통해 유출되었습니다. 특히 작년 출시된 대작 타이틀들이 대거 50% 이상 할인 목록에 포함될 것으로 보입니다.</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500 mt-auto pt-4 border-t border-dark-700">
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-pen-nib"></i> AI Desk 기자</span>
+                                <span class="flex items-center gap-1"><i class="fa-regular fa-clock"></i> 8시간 전</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 일반 기사 카드 4 -->
+                    <article class="news-card bg-dark-800 rounded-xl overflow-hidden border border-dark-700 flex flex-col h-full cursor-pointer">
+                        <div class="aspect-video relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="기사 이미지" class="w-full h-full object-cover news-image">
+                            <div class="absolute top-3 left-3">
+                                <span class="bg-purple-600/90 backdrop-blur text-white text-[10px] font-bold px-2 py-1 rounded">리뷰 / 칼럼</span>
+                            </div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <h3 class="text-lg font-bold text-white mb-2 leading-snug line-clamp-2 hover:text-accent transition-colors">[리뷰] '인디 게임의 반란', 방치형 RPG의 공식을 깨다</h3>
+                            <p class="text-sm text-gray-400 mb-4 line-clamp-3 flex-grow">최근 스팀에서 압도적 긍정적 평가를 받고 있는 1인 개발 인디 게임을 직접 플레이해 보았습니다. 단순한 방치형을 넘어선 스토리텔링이 일품입니다.</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500 mt-auto pt-4 border-t border-dark-700">
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-pen-nib"></i> AI Desk 기자</span>
+                                <span class="flex items-center gap-1"><i class="fa-regular fa-clock"></i> 12시간 전</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 더보기 버튼 -->
+                <button class="w-full mt-8 py-3 bg-dark-800 hover:bg-dark-700 border border-dark-700 rounded-xl text-white font-medium transition-colors flex items-center justify-center gap-2">
+                    더 많은 기사 보기 <i class="fa-solid fa-chevron-down text-xs"></i>
+                </button>
+            </div>
+
+            <!-- 오른쪽: 사이드바 (30%) -->
+            <aside class="w-full lg:w-[30%]">
+                
+                <!-- 주간 인기 검색어/태그 -->
+                <div class="bg-dark-800 rounded-xl p-5 border border-dark-700 mb-6">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-fire text-orange-500"></i> 트렌딩 키워드
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="#" class="px-3 py-1.5 bg-dark-900 border border-dark-700 rounded-full text-xs text-gray-300 hover:border-accent hover:text-white transition-colors">#GTA6</a>
+                        <a href="#" class="px-3 py-1.5 bg-dark-900 border border-dark-700 rounded-full text-xs text-gray-300 hover:border-accent hover:text-white transition-colors">#몬스터헌터와일즈</a>
+                        <a href="#" class="px-3 py-1.5 bg-dark-900 border border-dark-700 rounded-full text-xs text-gray-300 hover:border-accent hover:text-white transition-colors">#LCK</a>
+                        <a href="#" class="px-3 py-1.5 bg-dark-900 border border-dark-700 rounded-full text-xs text-gray-300 hover:border-accent hover:text-white transition-colors">#스팀할인</a>
+                        <a href="#" class="px-3 py-1.5 bg-dark-900 border border-dark-700 rounded-full text-xs text-gray-300 hover:border-accent hover:text-white transition-colors">#닌텐도스위치2</a>
+                        <a href="#" class="px-3 py-1.5 bg-dark-900 border border-dark-700 rounded-full text-xs text-gray-300 hover:border-accent hover:text-white transition-colors">#팰월드</a>
+                    </div>
+                </div>
+
+                <!-- 많이 본 기사 (리스트형) -->
+                <div class="bg-dark-800 rounded-xl p-5 border border-dark-700">
+                    <h3 class="text-lg font-bold text-white mb-4 border-l-4 border-accent pl-2">많이 본 기사</h3>
+                    <ul class="flex flex-col gap-4">
+                        <li class="flex gap-4 items-start group cursor-pointer">
+                            <span class="text-2xl font-black text-dark-700 group-hover:text-accent transition-colors">1</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-200 group-hover:text-white line-clamp-2 leading-snug mb-1">엔비디아 RTX 50 시리즈 스펙 유출, 게이머들 '환호'</h4>
+                                <span class="text-[11px] text-gray-500">조회수 12,402</span>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start group cursor-pointer">
+                            <span class="text-2xl font-black text-dark-700 group-hover:text-accent transition-colors">2</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-200 group-hover:text-white line-clamp-2 leading-snug mb-1">블리자드, 디아블로 4 확장팩 티저 영상 깜짝 공개</h4>
+                                <span class="text-[11px] text-gray-500">조회수 9,830</span>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start group cursor-pointer">
+                            <span class="text-2xl font-black text-dark-700 group-hover:text-accent transition-colors">3</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-200 group-hover:text-white line-clamp-2 leading-snug mb-1">닌텐도 스위치 후속기기, 내년 상반기 발매 확정적</h4>
+                                <span class="text-[11px] text-gray-500">조회수 8,115</span>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start group cursor-pointer">
+                            <span class="text-2xl font-black text-dark-700 group-hover:text-accent transition-colors">4</span>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-200 group-hover:text-white line-clamp-2 leading-snug mb-1">한국 인디 게임 '산나비', 스팀 글로벌 판매량 1위 등극</h4>
+                                <span class="text-[11px] text-gray-500">조회수 7,542</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 애드센스 광고 배너 자리 (미리 준비) -->
+                <div class="mt-6 bg-dark-800 rounded-xl border border-dark-700 flex flex-col items-center justify-center h-64 text-dark-700 relative overflow-hidden">
+                    <i class="fa-solid fa-rectangle-ad text-4xl mb-2"></i>
+                    <span class="text-xs font-bold tracking-widest">ADVERTISEMENT</span>
+                    <div class="absolute inset-0 bg-dark-900/50 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                        <span class="text-xs text-gray-400">Google AdSense Space</span>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-dark-900 border-t border-dark-800 py-10 mt-12">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+            <div class="mb-4 md:mb-0">
+                <div class="flex items-center gap-2 mb-2">
+                    <i class="fa-solid fa-gamepad text-gray-500 text-xl"></i>
+                    <span class="text-xl font-black tracking-tighter text-gray-400">Pixel<span class="text-gray-600">Pulse</span></span>
+                </div>
+                <p class="text-xs text-gray-600">가장 빠르고 정확한 글로벌 게임 뉴스 플랫폼</p>
+            </div>
+            <div class="flex flex-col items-center md:items-end">
+                <div class="flex space-x-4 text-gray-500 mb-2">
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-twitter text-lg"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-discord text-lg"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-youtube text-lg"></i></a>
+                </div>
+                <div class="flex gap-4 text-xs text-gray-600">
+                    <a href="#" class="hover:text-gray-400">이용약관</a>
+                    <a href="#" class="hover:text-gray-400">개인정보처리방침</a>
+                    <a href="#" class="hover:text-gray-400">제휴문의</a>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 text-center mt-8 text-xs text-gray-700">
+            &copy; 2026 PixelPulse News. All rights reserved. Powered by Hugo & AI.
+        </div>
+    </footer>
+
+</body>
+</html>
